@@ -16,6 +16,7 @@ router.post('/webhook', async (req, res, next) => {
     const { token, origin } = await getManagementToken(creds);
     await hardenSecurityPosture(origin, token, settings);
 
+    console.log(`Security posture applied for demonstration: ${req.body?.demonstration?.name}`);
     res.sendStatus(204);
   } catch (err) {
     next(err);
