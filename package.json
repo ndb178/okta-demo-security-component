@@ -1,14 +1,14 @@
 {
   "name": "okta-demo-security-component",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Okta Demo Platform component that hardens a demonstration's Auth0 tenant against account takeover via the Management API.",
+  "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-     "start": "node src/index.js", "test": "node --test" 
+    "start": "node src/index.js",
+    "test": "node --test"
   },
   "keywords": [],
-  "author": "",
+  "author": "Nicholas Browne",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

@@ -1,6 +1,5 @@
 const axios = require('axios');
 
-
 function deriveOrigin(tokenEndpoint) {
   const raw = /^https?:\/\//.test(tokenEndpoint) ? tokenEndpoint : `https://${tokenEndpoint}`;
   return new URL(raw).origin;

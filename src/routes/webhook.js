@@ -9,17 +9,16 @@ router.post('/webhook', async (req, res, next) => {
     const creds = req.body?.idp?.management_credentials;
     const settings = req.body?.component?.settings;
 
-     if (!creds?.clientId || !creds?.clientSecret || !creds?.tokenEndpoint) {
+    if (!creds?.clientId || !creds?.clientSecret || !creds?.tokenEndpoint) {
       return res.status(400).json({ error: 'Missing idp.management_credentials' });
     }
 
-     const { token, origin } = await getManagementToken(creds);
+    const { token, origin } = await getManagementToken(creds);
+    await hardenSecurityPosture(origin, token, settings);
 
-     await hardenSecurityPosture(origin, token, settings);
-
-      res.sendStatus(204);
+    res.sendStatus(204);
   } catch (err) {
-    next(err); 
+    next(err);
   }
 });
 

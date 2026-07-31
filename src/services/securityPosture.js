@@ -8,18 +8,19 @@ async function hardenSecurityPosture(origin, token, settings = {}) {
 
   const { breachedPasswords = true, bruteForce = true, adaptiveMfa = true } = settings;
 
-   if (breachedPasswords) {
+  if (breachedPasswords) {
     await api.patch('/attack-protection/breached-password-detection', {
       enabled: true,
       shields: ['block'],
       method: 'standard',
-       });
+    });
   }
-   if (bruteForce) {
+
+  if (bruteForce) {
     await api.patch('/attack-protection/brute-force-protection', { enabled: true });
   }
 
-   if (adaptiveMfa) {
+  if (adaptiveMfa) {
     await api.put('/guardian/factors/otp', { enabled: true });
     await api.put('/guardian/policies', ['confidence-score']);
   }
